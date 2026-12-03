@@ -1,0 +1,24 @@
+{
+  "name": "raj-portfolio",
+  "version": "0.4.0",
+  "description": "Portfolio of Raj Sinha (Express + EJS, MVC structure)",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "node --watch index.js",
+    "db:init": "node scripts/db.js init",
+    "db:reset": "node scripts/db.js reset",
+    "db:stats": "node scripts/db.js stats"
+  },
+  "license": "ISC",
+  "author": "Raj Sinha",
+  "dependencies": {
+    "dotenv": "^16.4.5",
+    "ejs": "^3.1.10",
+    "express": "^4.21.0",
+    "express-rate-limit": "^7.5.1"
+  },
+  "engines": {
+    "node": ">=22.5.0"
+  }
+}

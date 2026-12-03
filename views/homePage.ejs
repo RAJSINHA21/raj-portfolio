@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><%= profile.name %> – <%= profile.role %></title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Space+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<div class="shell">
+
+  <aside class="side">
+    <img class="avatar" src="<%= profile.photo %>" alt="Portrait of <%= profile.name %>">
+    <h2 class="who"><%= profile.name %></h2>
+    <p class="role"><%= profile.role %></p>
+    <nav class="menu" aria-label="Sections">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#skills">Skills</a>
+      <a href="#projects">Projects</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <div class="side-links">
+      <a href="<%= profile.github %>" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="<%= profile.linkedin %>" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="mailto:<%= profile.email %>">Email</a>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <section id="home" class="hero">
+      <span class="pill"><%= profile.badge %></span>
+      <h1>Hi, I’m <em><%= profile.first %></em>.<br>I build for the web.</h1>
+      <p class="lead"><%= profile.intro %></p>
+      <div class="cta">
+        <a class="btn solid" href="#projects">View my projects</a>
+        <a class="btn" href="#contact">Get in touch</a>
+        <% if (hasResume) { %><a class="btn" href="/resume">Download résumé</a><% } %>
+      </div>
+    </section>
+
+    <section id="about" class="block">
+      <h2 class="title"><span>01</span> About me</h2>
+      <p class="about-text"><%= profile.about %></p>
+      <dl class="facts">
+        <% facts.forEach(function(f){ %>
+          <div><dt><%= f.label %></dt><dd><%= f.value %></dd></div>
+        <% }) %>
+      </dl>
+    </section>
+
+    <section id="skills" class="block">
+      <h2 class="title"><span>02</span> Technical skills</h2>
+      <div class="skill-grid">
+        <% skills.forEach(function(g){ %>
+          <div class="skill-box">
+            <h3><%= g.group %></h3>
+            <ul>
+              <% g.items.forEach(function(s){ %><li><%= s %></li><% }) %>
+            </ul>
+          </div>
+        <% }) %>
+      </div>
+    </section>
+
+    <section id="projects" class="block">
+      <h2 class="title"><span>03</span> Projects</h2>
+      <ol class="plist">
+        <% projects.forEach(function(p, i){ %>
+          <li class="prow">
+            <span class="num"><%= String(i + 1).padStart(2, "0") %></span>
+            <div class="pbody">
+              <h3><%= p.title %></h3>
+              <p><%= p.description %></p>
+              <div class="tags">
+                <% p.technologies.forEach(function(t){ %><span><%= t %></span><% }) %>
+              </div>
+            </div>
+            <div class="plinks">
+              <% if (p.github) { %><a href="<%= p.github %>" target="_blank" rel="noopener noreferrer">GitHub ↗</a><% } %>
+              <% if (p.liveDemo) { %><a href="<%= p.liveDemo %>" target="_blank" rel="noopener noreferrer">Live ↗</a><% } %>
+              <% if (!p.github && !p.liveDemo) { %><span class="soon">Links soon</span><% } %>
+            </div>
+          </li>
+        <% }) %>
+      </ol>
+    </section>
+
+    <section id="education" class="block">
+      <h2 class="title"><span>04</span> Education</h2>
+      <ul class="tl">
+        <% education.forEach(function(e){ %>
+          <li>
+            <h3><%= e.title %></h3>
+            <p><%= e.place %></p>
+            <small class="<%= e.done ? 'done' : 'going' %>"><%= e.period %></small>
+          </li>
+        <% }) %>
+      </ul>
+      <h3 class="sub-title">Certifications</h3>
+      <div class="cert-grid">
+        <% certificates.forEach(function(c){ %>
+          <div class="cert">
+            <h4><%= c.title %></h4>
+            <p><%= c.issuer %></p>
+            <small><%= c.date %></small>
+          </div>
+        <% }) %>
+      </div>
+    </section>
+
+    <section id="contact" class="block">
+      <h2 class="title"><span>05</span> Contact</h2>
+      <div class="contact-grid">
+        <div class="contact-info">
+          <p>Have an opportunity or a project in mind? Send me a message and I will reply as soon as I can.</p>
+          <ul>
+            <li><b>Email</b><a href="mailto:<%= profile.email %>"><%= profile.email %></a></li>
+            <li><b>Phone</b><a href="tel:<%= profile.phone.replace(/\s/g, '') %>"><%= profile.phone %></a></li>
+            <li><b>Location</b><span><%= profile.location %></span></li>
+          </ul>
+        </div>
+        <form id="contactForm" class="cform" novalidate>
+          <label>Name<input name="name" maxlength="100" required></label>
+          <label>Email<input name="email" type="email" maxlength="200" required></label>
+          <label>Subject<input name="subject" maxlength="150" required></label>
+          <label>Message<textarea name="message" rows="5" maxlength="3000" required></textarea></label>
+          <button class="btn solid" type="submit">Send message</button>
+          <p id="formMsg" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <% if (profile.available_for_hire) { %>
+    <section class="hire" aria-label="Hire me">
+      <div>
+        <h2>Open to internships &amp; junior roles</h2>
+        <p>Looking for a developer who learns fast and ships? Let’s talk.</p>
+      </div>
+      <div class="cta">
+        <a class="btn solid" href="mailto:<%= profile.email %>?subject=Opportunity%20for%20<%= encodeURIComponent(profile.first) %>">Hire me</a>
+        <% if (hasResume) { %><a class="btn" href="/resume">Résumé</a><% } %>
+      </div>
+    </section>
+    <% } %>
+
+    <footer class="foot">
+      <span>© <%= year %> <%= profile.name %></span>
+      <span><a href="<%= profile.github %>" target="_blank" rel="noopener noreferrer">GitHub</a> ·
+      <a href="<%= profile.linkedin %>" target="_blank" rel="noopener noreferrer">LinkedIn</a></span>
+    </footer>
+
+  </main>
+</div>
+<script>
+(function () {
+  var form = document.getElementById("contactForm");
+  var msg = document.getElementById("formMsg");
+  var btn = form.querySelector("button");
+  form.addEventListener("submit", function (e) {
+    e.preventDefault();
+    var data = {};
+    new FormData(form).forEach(function (v, k) { data[k] = v; });
+    msg.className = "";
+    for (var k in data) {
+      if (!String(data[k]).trim()) { msg.textContent = "Please fill in every field."; msg.className = "bad"; return; }
+    }
+    btn.disabled = true; msg.textContent = "Sending…";
+    fetch("/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) })
+      .then(function (r) { return r.json().then(function (d) { if (!r.ok) throw new Error(d.error || "Failed"); return d; }); })
+      .then(function () { msg.textContent = "Thanks! Your message has been sent."; msg.className = "ok"; form.reset(); })
+      .catch(function (er) { msg.textContent = er.message; msg.className = "bad"; })
+      .then(function () { btn.disabled = false; });
+  });
+})();
+</script>
+</body>
+</html>

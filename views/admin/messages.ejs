@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><title>Admin – Messages</title>
+<link rel="stylesheet" href="/css/style.css"></head>
+<body class="admin"><main class="admin-wrap">
+  <header class="admin-head">
+    <h1>Messages</h1>
+    <p><%= stats.total %> total · <b><%= stats.unread %></b> unread · <%= stats.resumeDownloads %> resume downloads</p>
+    <a class="btn" href="/">← Back to site</a>
+  </header>
+  <% if (!messages.length) { %><p class="empty">No messages yet.</p><% } %>
+  <% messages.forEach(function(m){ %>
+    <article class="msg <%= m.is_read ? 'read' : 'unread' %>">
+      <div class="msg-top">
+        <h2><%= m.subject %></h2>
+        <small><%= m.created_at %> UTC</small>
+      </div>
+      <p class="from"><%= m.name %> · <a href="mailto:<%= m.email %>"><%= m.email %></a></p>
+      <p class="body"><%= m.message %></p>
+      <div class="msg-actions">
+        <form method="post" action="/admin/messages/<%= m.id %>/<%= m.is_read ? 'unread' : 'read' %>">
+          <button class="btn" type="submit">Mark <%= m.is_read ? 'unread' : 'read' %></button></form>
+        <form method="post" action="/admin/messages/<%= m.id %>/delete" onsubmit="return confirm('Delete this message?')">
+          <button class="btn danger" type="submit">Delete</button></form>
+      </div>
+    </article>
+  <% }) %>
+</main></body></html>
